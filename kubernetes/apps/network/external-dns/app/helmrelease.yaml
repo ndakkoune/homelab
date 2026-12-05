@@ -1,0 +1,24 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: external-dns
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: external-dns
+  interval: 1h
+  valuesFrom:
+    - kind: Secret
+      name: pihole-secret
+  values:
+    sources:
+      - service
+      - ingress
+    policy: upsert-only
+    registry: noop
+    provider:
+      name: pihole
+    extraArgs:
+      - --pihole-server=http://192.168.1.201:20720
