@@ -5,6 +5,8 @@ metadata:
   name: external-dns
   namespace: flux-system
 spec:
+  dependsOn:
+    - name: bitwarden-secrets-manager
   targetNamespace: network
   commonMetadata:
     labels:
