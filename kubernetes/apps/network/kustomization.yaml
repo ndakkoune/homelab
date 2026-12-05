@@ -6,4 +6,3 @@ resources:
   - ./tailscale-operator/ks.yaml
   - ./external-dns/ks.yaml
   - ./cloudflare/ks.yaml
-  - ./pihole/ks.yaml
