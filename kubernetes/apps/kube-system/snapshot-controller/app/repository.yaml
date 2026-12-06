@@ -1,9 +1,11 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/source.toolkit.fluxcd.io/helmrepository_v1.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/source.toolkit.fluxcd.io/gitrepository_v1.json
 apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
+kind: GitRepository
 metadata:
-  name: piraeus-charts
+  name: external-snapshotter
   namespace: flux-system
 spec:
-  interval: 24h
-  url: https://piraeus.io/helm-charts/
+  interval: 1h
+  url: https://github.com/kubernetes-csi/external-snapshotter
+  ref:
+    tag: v8.7.1
