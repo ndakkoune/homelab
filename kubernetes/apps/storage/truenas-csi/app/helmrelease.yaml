@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: truenas-csi
+spec:
+  chartRef:
+    kind: HelmRepository
+    name: truenas-csi
+  interval: 1h
+  dependsOn: 
+    - name: bitwarden-secrets-manager
+  valuesFrom:
+    - kind: Secret
+      name: truenas-csi-api-key
+      targetPath: truenas.apiKey
+  values:
+    truenas:
+      url: wss://192.168.1.201
+      defaultPool: tank
+      insecureSkipTLS: true # TODO: use cert-manager and add truenas.ndakkoune.com in url
+  
+    
