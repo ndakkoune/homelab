@@ -8,13 +8,11 @@ spec:
   commonMetadata:
     labels:
       app.kubernetes.io/name: snapshot-controller
-  dependsOn:
-    - name: snapshot-controller
   path: ./kubernetes/apps/kube-system/snapshot-controller/app
   prune: true
   sourceRef:
     kind: GitRepository
-    name: external-snapshotter
+    name: flux-system
   wait: true
   interval: 1h
   retryInterval: 1m
