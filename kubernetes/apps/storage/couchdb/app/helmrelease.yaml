@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: couchdb
+spec:
+  chart:
+    spec:
+      chart: couchdb
+      version: 4.6.3
+      interval: 5h
+      sourceRef:
+        kind: HelmRepository
+        name: couchdb
+  interval: 1h
+  # valuesFrom:
+  #   - kind: Secret
+  #     name: truenas-csi-api-key
+  #     valuesKey: api-key
+  #     targetPath: truenas.apiKey
+  values:
+    allowAdminParty: true
+    couchdbConfig.couchdb.uui: 170132e3-f862-4c11-b33a-2fd8975c2398
+  
+    
