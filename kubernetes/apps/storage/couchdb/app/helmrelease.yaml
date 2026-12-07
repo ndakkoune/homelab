@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: couchdb
+spec:
+  chart:
+    spec:
+      chart: couchdb
+      version: 4.6.3
+      interval: 5h
+      sourceRef:
+        kind: HelmRepository
+        name: couchdb
+  interval: 1h
+  values:
+    createAdminSecret: false
+    extraSecretName: couchdb
+    couchdbConfig:
+      couchdb:
+        uuid: 170132e3f8624c11b33a2fd8975c2398
+  
+    

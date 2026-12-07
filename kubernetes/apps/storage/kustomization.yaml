@@ -5,3 +5,4 @@ resources:
   # - ./democratic-csi/ks.yaml
   - ./namespace.yaml
   - ./truenas-csi/ks.yaml
+  - ./couchdb/ks.yaml
