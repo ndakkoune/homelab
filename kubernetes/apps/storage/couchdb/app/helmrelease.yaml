@@ -19,5 +19,13 @@ spec:
     couchdbConfig:
       couchdb:
         uuid: 170132e3f8624c11b33a2fd8975c2398
+      cluster:
+        n: 1
+    clusterSize: 1
+    persistentVolume:
+      enabled: true
+    prometheusPort:
+      enabled: true
+
   
     
