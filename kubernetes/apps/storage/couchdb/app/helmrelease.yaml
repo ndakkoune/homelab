@@ -24,6 +24,8 @@ spec:
     clusterSize: 1
     persistentVolume:
       enabled: true
+    prometheusPort:
+      enabled: true
 
   
     
