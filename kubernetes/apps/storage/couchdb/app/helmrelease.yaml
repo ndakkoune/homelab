@@ -24,6 +24,7 @@ spec:
     clusterSize: 1
     persistentVolume:
       enabled: true
+      storageClass: truenas-iscsi
     prometheusPort:
       enabled: true
 
