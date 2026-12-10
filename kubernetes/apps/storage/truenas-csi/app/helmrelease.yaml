@@ -23,5 +23,10 @@ spec:
       url: wss://192.168.1.201
       defaultPool: tank
       insecureSkipTLS: true # TODO: use cert-manager and add truenas.ndakkoune.com in url
+    metrics:
+      enabled: true
+      # TODO: Configure serviceMonitor
+      # serviceMonitor:
+      #   enabled: true
   
     
