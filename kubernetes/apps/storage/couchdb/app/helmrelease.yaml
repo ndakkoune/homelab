@@ -14,11 +14,14 @@ spec:
         name: couchdb
   interval: 1h
   values:
+    autoSetup:
+      enabled: true
     createAdminSecret: false
     extraSecretName: couchdb
     couchdbConfig:
       couchdb:
         uuid: 170132e3f8624c11b33a2fd8975c2398
+        single_node: true
       cluster:
         n: 1
     clusterSize: 1
