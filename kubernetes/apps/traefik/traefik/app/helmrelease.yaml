@@ -10,14 +10,15 @@ spec:
     name: traefik
   interval: 1h
   values:
-    web:
-      allowACMEByPass: true
-      http:
-        redirections:
-          entryPoint:
-            to: websecure
-            scheme: https
-            permanent: true
+    ports:
+      web:
+        allowACMEByPass: true
+        http:
+          redirections:
+            entryPoint:
+              to: websecure
+              scheme: https
+              permanent: true
     tlsStore:
       default:
         defaultCertificate:
