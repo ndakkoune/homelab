@@ -6,6 +6,7 @@ provider "registry.terraform.io/bitwarden/bitwarden-secrets" {
   constraints = "~> 1.0"
   hashes = [
     "h1:NrXBSc6wuNbppg3PkCHfhYM5MczPH+OBuLbBpGlMCI4=",
+    "h1:mu4rMvYhGddYD/uDfx6jlhaMs++o0D1g0A8KwwYLkJM=",
     "zh:0f442ba013c11d7a6de958b8a950353c795d4c0963c397959a239b6fd2a8c876",
     "zh:22bacf5df4c758d4a9bef2533152d3de7179efb7088a7152a850c2d18b03af11",
     "zh:3eaa72e5e0f74a8e6eb8fbf5aa4225ea656e15f918d2009682c6e972796fe8f7",
@@ -19,6 +20,7 @@ provider "registry.terraform.io/cloudflare/cloudflare" {
   version     = "5.30.0"
   constraints = "~> 5.30"
   hashes = [
+    "h1:NxMn7OFjTtzHfywm9ApG7ihXGUWTvHyYUlE7TfSDHbs=",
     "h1:vSJ8bXDo/TK1f7h+KN9rJ3E8drnKezOM0OQdgu17mkc=",
     "zh:12d72091aaa841671b1a9a5ef243ff444d8a4676e9bdaaca72e968db46030483",
     "zh:84755faf99bb35c55081f570d80abd737aa6ebdadc9ee98d509c7bf61b405a78",

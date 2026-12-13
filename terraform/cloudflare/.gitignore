@@ -10,3 +10,5 @@ override.tf.json
 .terraform/
 .terraform.tfstate.lock.info
 *.tfplan
+.envrc
+.bw-provider-state
