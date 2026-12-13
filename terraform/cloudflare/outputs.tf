@@ -15,3 +15,8 @@ output "service_token_client_secrets" {
   value     = { for name, token in cloudflare_zero_trust_access_service_token.this : name => token.client_secret }
   sensitive = true
 }
+
+output "api_tokens" {
+  value     = { for name, token in cloudflare_api_token.this : name => token.value }
+  sensitive = true
+}

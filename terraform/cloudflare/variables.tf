@@ -22,3 +22,13 @@ variable "access_apps" {
 variable "service_tokens" {
   type = list(string)
 }
+
+variable "api_tokens" {
+  type = map(object({
+    permission_groups_ids = list(string)
+  }))
+}
+
+variable "secret_note" {
+  type = string
+}
