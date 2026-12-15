@@ -19,7 +19,7 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "this" {
         hostname = app.hostname
         service  = app.service
         origin_request = {
-          no_tls_verify = true // TODO: disable once cert-manager provides certificate to traefik for the *.ndakkoune.com domain
+          origin_server_name = app.hostname
         }
       }],
       [{
