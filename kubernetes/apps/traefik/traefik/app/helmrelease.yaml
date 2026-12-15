@@ -12,7 +12,6 @@ spec:
   values:
     ports:
       web:
-        allowACMEByPass: true
         http:
           redirections:
             entryPoint:
@@ -23,3 +22,18 @@ spec:
       default:
         defaultCertificate:
           secretName: wildcard-ndakkoune-com-tls 
+    providers:
+      kubernetesGateway:
+        enabled: true
+    gateway:
+      # https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes/gateway-api/
+      listeners:
+        websecure:
+          port: 8443
+          protocol: HTTPS
+          hostname: *.ndakkoune.com
+          namespacePolicy:
+            from: All
+          certificateRefs:
+            - kind: Secret
+              name: wildcard-ndakkoune-com-tls
