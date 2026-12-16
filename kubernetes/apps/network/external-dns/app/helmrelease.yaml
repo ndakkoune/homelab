@@ -1,9 +1,37 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: external-dns-external
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: external-dns
+  interval: 1h
+  values:
+    provider:
+      name: cloudflare
+    domainFilters:
+      - ndakkoune.com
+    sources:
+      - gateway-httproute
+    policy: upsert-only
+    registry: noop
+    env:
+    - name: CF_API_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: cloudflare-external-dns
+          key: api-token
+    extraArgs:
+      - --cloudflare-proxied
+      - --cloudflare-record-comment="Managed by external-dns."
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: external-dns
+  name: external-dns-internal
 spec:
   chartRef:
     kind: OCIRepository
@@ -13,12 +41,16 @@ spec:
     - kind: Secret
       name: pihole-secret
   values:
+    provider:
+      name: pihole
+    domainFilters:
+      - internal.ndakkoune.com
+    annotationPrefix: "internal.ndakkoune.io/"
+    txtOwnerId: internal-dns
     sources:
       - service
       - ingress
     policy: upsert-only
     registry: noop
-    provider:
-      name: pihole
     extraArgs:
       - --pihole-server=http://192.168.1.201:20720
