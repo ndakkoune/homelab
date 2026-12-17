@@ -18,20 +18,22 @@ spec:
               to: websecure
               scheme: https
               permanent: true
-    tlsStore:
-      default:
-        defaultCertificate:
-          secretName: wildcard-ndakkoune-com-tls 
+    # tlsStore:
+    #   default:
+    #     defaultCertificate:
+    #       secretName: wildcard-ndakkoune-com-tls 
     providers:
       kubernetesGateway:
         enabled: true
     gateway:
       # https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes/gateway-api/
+      annotations:
+          external-dns.kubernetes.io/target: "60e59c95-0705-4b77-9937-742f36463f5f.cfargotunnel.com"
       listeners:
         websecure:
           port: 8443
           protocol: HTTPS
-          hostname: "*.ndakkoune.com"
+          hostname: "*.ndakkoune.com" # TODO: delete? ndakkoune and x.y.ndakkoune.com may not be covered
           namespacePolicy:
             from: All
           certificateRefs:
