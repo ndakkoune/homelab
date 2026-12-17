@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - ./homepage/ks.yaml
   - ./linkding/ks.yaml
+  - ./podinfo/ks.yaml
