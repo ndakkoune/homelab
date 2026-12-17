@@ -13,6 +13,11 @@ access_apps = {
     service       = "https://traefik.traefik.svc.cluster.local:443"
     service_token = "obsidian-livesync"
   }
+  podinfo = {
+    hostname      = "podinfo.ndakkoune.com"
+    service       = "https://traefik.traefik.svc.cluster.local:443"
+    allowed_emails = ["podinfo@ndakkoune.com"]
+  }
 }
 
 api_tokens = {

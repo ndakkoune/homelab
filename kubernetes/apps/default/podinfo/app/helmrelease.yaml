@@ -1,0 +1,31 @@
+# https://kubernetes-sigs.github.io/external-dns/latest/docs/advanced/split-horizon/
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: podinfo
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: podinfo
+  interval: 1h
+  values:
+    httpRoute:
+      enabled: true
+      parentRefs:
+        - name: traefik-gateway
+          namespace: traefik
+          sectionName: websecure
+      hostnames:
+        - podinfo.ndakkoune.com
+    # tls:
+    #   enabled: true
+    # certificate:
+    #   create: true
+    #   issuerRef:
+    #     name: letsencrypt
+    #   dnsNames:
+    #     - podinfo.ndakkoune.com
+    otel:
+      enabled: true
+      endpoint: http://otel-collector:4318
