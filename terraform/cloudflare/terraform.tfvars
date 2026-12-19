@@ -27,4 +27,10 @@ api_tokens = {
       "4755a26eedb94da69e1066d98aa820be",
     ]
   }
+  external-dns = {
+    permission_groups_ids = [
+      "c8fed203ed3043cba015a93ad1616f1f",
+      "4755a26eedb94da69e1066d98aa820be",
+    ]
+  }
 }
