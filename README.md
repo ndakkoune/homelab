@@ -1,12 +1,12 @@
 ## Hardware
 
-This homelab is a mix of a cost-effetive mini PC, an old gaming laptop, and a school laptop.
+This homelab is only composed of a cost-effetive mini desktop PC and a self-built NAS.
 
 | Device                   | CPU               | RAM  | Storage        | Role          | OS        |
 | ------------------------ | ----------------- | ---- | -------------- | ------------- | --------- |
-| HP EliteDesk 705 G3 Mini | AMD PRO A10-9700E | 8GB  | 256GB SSD      | Control Plane | Debian 13 |
-| Msi GL62MVR 7RFX         | i7-7700HQ         | 16GB | 1TB HDD        | Worker Node   | Debian 13 |
-| Dell XPS 9315            | i7-1250U          | 16GB | 512GB SSD NVMe | Worker Node   | Debian 13 |
+| HP EliteDesk 705 G3 Mini | AMD PRO A10-9700E | 8GB  | 256GB SSD      | Control Plane        | Debian 13 |
+| NAS          | Intel N150 (Topton N18)         | 32GB | 8TB HDD        | Storage   | TrueNAS SCALE |
+
 
 ## Acknowledgments
 
